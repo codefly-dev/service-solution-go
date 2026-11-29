@@ -1,0 +1,120 @@
+{
+  "consumes": [
+    "application/json"
+  ],
+  "definitions": {
+    "Error": {
+      "additionalProperties": false,
+      "properties": {
+        "error": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "OverviewResponse": {
+      "additionalProperties": false,
+      "properties": {
+        "consumes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "solution": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "info": {
+    "description": "The subject solution's backend under the authority interface, at the route the authority's edge forwards it on: the routes it serves itself, and the module calls the solution runtime relays as the viewer. A relayed call is any checked caller's, because the child the authority issues through this solution's binding for that module, and the module's own method policy, gate it.",
+    "title": "subject solution backend",
+    "version": "0.0.0"
+  },
+  "paths": {
+    "/v1/subject/overview": {
+      "get": {
+        "description": "This solution's own page, to show that it is installed and reachable as the viewer\n\nAnswers the solution's id and the `as` name of every module this backend relays, in the order they are declared. Takes no parameters and reads nothing outside this backend",
+        "operationId": "Subject_Get_V1_Subject_Overview",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/OverviewResponse"
+            }
+          },
+          "401": {
+            "description": "The request carried no Work Context the authority checks for this solution.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "502": {
+            "description": "A call this operation makes to a module failed.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        },
+        "summary": "report what this solution is and which modules it can reach",
+        "tags": [
+          "subject"
+        ],
+        "x-codefly-authority-policy": {
+          "requires": [
+            {
+              "resource_kind": "subject.page",
+              "actions": [
+                "read"
+              ]
+            }
+          ]
+        },
+        "x-codefly-operation": {
+          "attempt_timeout": "30s",
+          "audience": "subject",
+          "backoff": "1s",
+          "completion": "COMPLETION_CALL",
+          "invoke_scopes": [
+            {
+              "actions": [
+                "read"
+              ],
+              "resource_kind": "subject.page"
+            }
+          ],
+          "max_attempts": 3,
+          "recovery": "RECOVERY_RECOMPUTE",
+          "retryable_codes": [
+            "503"
+          ],
+          "tool": {
+            "description": "report what this solution is and which modules it can reach",
+            "effect": "EFFECT_READ_ONLY",
+            "name": "Subject_Get_V1_Subject_Overview"
+          },
+          "total_timeout": "90s"
+        }
+      }
+    }
+  },
+  "produces": [
+    "application/json"
+  ],
+  "security": [
+    {
+      "workContext": []
+    }
+  ],
+  "securityDefinitions": {
+    "workContext": {
+      "description": "The signed-in person's Work Context for this solution, sent by the authority's edge. Every operation requires it.",
+      "in": "header",
+      "name": "x-codefly-work-context",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0"
+}

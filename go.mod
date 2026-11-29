@@ -4,7 +4,7 @@ go 1.27.4
 
 require (
 	github.com/codefly-dev/core v0.19.39
-	github.com/codefly-dev/service-go v0.0.77-0.20261125193301-7f46986eced5
+	github.com/codefly-dev/service-go v0.0.77
 	github.com/codefly-dev/solution-runtime-go v0.0.17-0.20261125203148-c89d0b693f3a
 	github.com/stretchr/testify v1.12.1
 	google.golang.org/grpc v1.85.0

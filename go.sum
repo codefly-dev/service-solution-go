@@ -57,8 +57,8 @@ github.com/codefly-dev/sdk-go v0.4.5-0.20261125191637-e78571827fe5 h1:ouaYYBG7Po
 github.com/codefly-dev/sdk-go v0.4.5-0.20261125191637-e78571827fe5/go.mod h1:/3X3dSmjhn1E/5uM/pNazm3ovi61BtUIIzijXCbnT9U=
 github.com/codefly-dev/sdk-go/workcontext v0.1.1-0.20261125191637-e78571827fe5 h1:6nPIEqpzyv2MQTp0mY4PkGgeDVWyZ1Mm3E5rTjxK4bQ=
 github.com/codefly-dev/sdk-go/workcontext v0.1.1-0.20261125191637-e78571827fe5/go.mod h1:oYZyaXM1YVChaayIDcJF55ybMcXSOKN7O+Y8BH2q1IM=
-github.com/codefly-dev/service-go v0.0.77-0.20261125193301-7f46986eced5 h1:adpELv3G0JG78yQjCkLkvqVUM/HMWOVBxc2TwjlyYgM=
-github.com/codefly-dev/service-go v0.0.77-0.20261125193301-7f46986eced5/go.mod h1:h8T19ANNldHDOatLnuHfJoIRsfHZ53j6hyJZ77HS8Xs=
+github.com/codefly-dev/service-go v0.0.77 h1:eQ8OKFDFvT7aRbtpoPtavHbqbCwMxuyA2tRPc14jfuY=
+github.com/codefly-dev/service-go v0.0.77/go.mod h1:qHZMdqzSg3TJQB+HCPQzOTfagfh57Ne8zKcs3KTkf0Y=
 github.com/codefly-dev/solution-runtime-go v0.0.17-0.20261125203148-c89d0b693f3a h1:FxxJrwmXHFH7uBVL0dnK6IqEaG0DXM7lQoD5USufJ/o=
 github.com/codefly-dev/solution-runtime-go v0.0.17-0.20261125203148-c89d0b693f3a/go.mod h1:4S1srNFk+RD++xsdFGDdaR46OcjTVVAfje+YNHfC104=
 github.com/containerd/errdefs v1.0.0 h1:tg5yIfIlQIrxYtu9ajqY42W3lpS19XqdxRQeEwYG8PI=

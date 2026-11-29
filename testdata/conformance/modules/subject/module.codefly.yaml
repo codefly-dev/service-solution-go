@@ -1,0 +1,10 @@
+kind: module
+name: subject
+service-entry: backend
+interface:
+    endpoints:
+        - service: backend
+          endpoint: http
+          visibility: public
+services:
+    - name: backend
