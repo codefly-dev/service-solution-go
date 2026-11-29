@@ -130,3 +130,37 @@ that module's service, past the check, and `check_solution_mesh.py` refuses it
 into the layout a real solution has (`<root>/services/backend` beside
 `<root>/solution.codefly.yaml`), which is where its `consumes_test.go` really
 finds the solution manifest.
+
+## The conformance fixture: testdata/conformance
+
+`codefly agent ci` (the gate `codefly publish` runs) qualifies this agent with
+`conformance.mode: attach-existing-source` (`agent.codefly.yaml`), against
+`testdata/conformance`, not against a service it scaffolds. The default mode
+runs `codefly add service`, and a solution backend compiles only once `codefly
+add solution` has written what this agent must never write (above), so that
+mode can never produce a tree that builds.
+
+The fixture is the backend of a solution the real CLI wrote with this agent:
+
+```
+codefly agent build --plugin-path <home>                       # this agent, built locally
+codefly --plugin-path <home> agent install codefly.dev/nextjs --kind codefly:service
+codefly --plugin-path <home> --local-agents init workspace solution-go-conformance --layout modules --default
+codefly --plugin-path <home> --local-agents add solution subject \
+    --package-id codefly-dev/subject --minimum-codefly-version '>=0.1.260 <1.0.0' --yes
+```
+
+then `workspace.codefly.yaml`, `modules/subject/{module,solution}.codefly.yaml`
+and `modules/subject/services/backend/` copied here. It is a copy, so it does
+not follow `base/`: regenerate it when what a solution is scaffolded with
+changes. Four things differ from what the CLI wrote, each because the gate
+runs one service in a workspace that composes nothing else:
+
+- the `web` service (the `nextjs` agent's, not this one's) and `fe-remote` are
+  left out, and `web` is removed from the module and solution manifests;
+- the backend's agent version is `latest`, so the gate exercises the build
+  under test whatever version the release PR moves the manifest to;
+- the `codefly.dev/authority` interface dependency is `kind: external`: a real
+  solution composes the authority module, which the disposable gate cannot run;
+- `configurations/local/authority.env` holds literal values where a real
+  composition resolves `${endpoint:authority/...}`.

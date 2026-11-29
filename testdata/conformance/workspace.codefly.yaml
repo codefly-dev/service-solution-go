@@ -1,0 +1,4 @@
+name: solution-go-conformance
+layout: modules
+modules:
+    - name: subject

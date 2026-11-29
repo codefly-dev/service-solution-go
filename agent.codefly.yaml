@@ -5,6 +5,17 @@ version: 0.0.2
 release:
   owner: workflow
   workflow: releaser.yml
+# `codefly agent ci` qualifies this agent against a solution that already
+# exists, not one it scaffolds with `codefly add service`. A solution backend
+# compiles only once `codefly add solution` has written what this agent must
+# never write (solution.frontend.codefly.yaml, the solution manifest, the
+# service's declarations — AGENTS.md, "What this agent must never scaffold"),
+# so the default generated-service conformance can never produce a tree that
+# builds. testdata/conformance is the backend of a solution `codefly add
+# solution` wrote with this agent.
+conformance:
+  mode: attach-existing-source
+  fixture: testdata/conformance
 # Self-hosted: this agent is a Go program, so it builds itself for a host with
 # no codefly.dev service agent installed yet (docs/agent-compatibility.md,
 # "Self-hosted packaging"). Naming another agent's release here would make

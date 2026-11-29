@@ -1,0 +1,4 @@
+title: Subject
+order: 50
+exposed_module: ./Page
+host_contract: 1
