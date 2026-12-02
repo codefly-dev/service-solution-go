@@ -59,8 +59,14 @@ func operations() []solution.Operation {
 // the three prose fields, and a typed Response.
 func overviewOperation() solution.Operation {
 	return solution.Operation{
-		Path:     route + "/overview",
-		Method:   http.MethodGet,
+		Path:   route + "/overview",
+		Method: http.MethodGet,
+		// Tool is the name a model calls this read by, and MCP puts it on this
+		// solution's own MCP endpoint (main.go's ServeMCP). An operation is
+		// offered there only by saying so: a route added below is no tool until
+		// it names one and sets MCP, and only a read can.
+		Tool:     "solution_overview",
+		MCP:      true,
 		Summary:  "report what this solution is and which modules it can reach",
 		Callers:  "This solution's own page, to show that it is installed and reachable as the viewer",
 		Behavior: "Answers the solution's id and the `as` name of every module this backend relays, in the order they are declared. Takes no parameters and reads nothing outside this backend",
