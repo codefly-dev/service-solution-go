@@ -3,9 +3,9 @@ module github.com/codefly-dev/service-solution-go
 go 1.27.4
 
 require (
-	github.com/codefly-dev/core v0.19.39
+	github.com/codefly-dev/core v0.19.40
 	github.com/codefly-dev/service-go v0.0.77
-	github.com/codefly-dev/solution-runtime-go v0.0.17-0.20261125203148-c89d0b693f3a
+	github.com/codefly-dev/solution-runtime-go v0.0.17
 	github.com/stretchr/testify v1.12.1
 	google.golang.org/grpc v1.85.0
 	gopkg.in/yaml.v3 v3.0.1
@@ -31,12 +31,12 @@ require (
 	github.com/cheggaaa/pb/v3 v3.3.0 // indirect
 	github.com/clipperhouse/uax29/v2 v2.7.0 // indirect
 	github.com/cloudflare/circl v1.6.5 // indirect
-	github.com/codefly-dev/authority/libraries/authority-client/go v0.2.1-0.20261125191925-75e89768397f // indirect
-	github.com/codefly-dev/authority/libraries/hop/go v0.2.1-0.20261125191925-75e89768397f // indirect
-	github.com/codefly-dev/authority/libraries/solutionhost/go v0.0.0-20261125191925-75e89768397f // indirect
+	github.com/codefly-dev/authority/libraries/authority-client/go v0.2.1-0.20261129221927-5b22badfc724 // indirect
+	github.com/codefly-dev/authority/libraries/hop/go v0.2.1-0.20261129221927-5b22badfc724 // indirect
+	github.com/codefly-dev/authority/libraries/solutionhost/go v0.0.0-20261129221927-5b22badfc724 // indirect
 	github.com/codefly-dev/gortk v0.2.0 // indirect
-	github.com/codefly-dev/sdk-go v0.4.5-0.20261125191637-e78571827fe5 // indirect
-	github.com/codefly-dev/sdk-go/workcontext v0.1.1-0.20261125191637-e78571827fe5 // indirect
+	github.com/codefly-dev/sdk-go v0.4.5-0.20261129203255-a159653e8d16 // indirect
+	github.com/codefly-dev/sdk-go/workcontext v0.1.1-0.20261129203255-a159653e8d16 // indirect
 	github.com/containerd/errdefs v1.0.0 // indirect
 	github.com/containerd/errdefs/pkg v0.3.0 // indirect
 	github.com/cyphar/filepath-securejoin v0.7.0 // indirect

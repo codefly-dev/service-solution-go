@@ -58,6 +58,22 @@ func main() {
 // ONE declaration both serves the solution and renders its interface document
 // (openapi.go), so a route cannot be served without publishing the policy a
 // call to it must hold, nor published without being served.
+//
+// ServeMCP is this solution's own MCP endpoint, POST /v1/{{ .Module.Name.LowerCase }}/mcp: the
+// one place an agent client outside the cell is offered this solution's tools.
+// It lists exactly the operations that say `MCP: true` (operations.go) and no
+// other; register is nil because those are the whole surface. A call must hold
+// the policy below to reach the endpoint at all, and the offered operation's
+// own policy to run it. Drop the call, and the `MCP: true` beside it, for a
+// solution that offers no tool.
 func server() *solution.Server {
-	return solution.New(manifest).Consumes(consumed()...).Operations(operations()...)
+	return solution.New(manifest).
+		Consumes(consumed()...).
+		Operations(operations()...).
+		ServeMCP(solutionID, mcpVersion, solution.Requires(solutionID+".page", "read"), nil)
 }
+
+// mcpVersion is what this solution's MCP server tells a client it is. A client
+// caches the tool list against it, so move it when a tool is added, renamed or
+// removed.
+const mcpVersion = "v0.1.0"

@@ -23,7 +23,15 @@ Scaffolded by `codefly.dev/solution-go`. Two directories were written:
    then `go generate ./...` to re-render `openapi/api.swagger.json`. That
    document is what `codefly generate contracts` publishes as this endpoint's
    contract, and the CLI derives the rows the authority's Check applies from it.
-5. Read a configuration value with `github.com/codefly-dev/sdk-go`
+5. Choose what an agent client is offered. This backend serves its own MCP
+   endpoint, `POST /v1/subject/mcp` (`ServeMCP` in `main.go`), and it
+   lists only the operations that say `MCP: true` in `operations.go`: the
+   scaffolded overview, until you change it. To offer a route of your own,
+   give it a `Tool` name and set `MCP: true`; only a read can be offered, and
+   a call must hold that operation's policy as well as the endpoint's. To
+   offer nothing, remove `ServeMCP` and every `MCP: true`. No client outside
+   the cell can sign in to this endpoint yet (codefly-dev/authority#52).
+6. Read a configuration value with `github.com/codefly-dev/sdk-go`
    (`codefly.For(ctx).WorkspaceConfiguration(group, key)`) and add it to
    `go.mod` when you do. Nothing is scaffolded that reads one.
 

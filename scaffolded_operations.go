@@ -29,6 +29,8 @@ func scaffoldedOperations(solutionID string) []solution.Operation {
 	return []solution.Operation{{
 		Path:     route + "/overview",
 		Method:   http.MethodGet,
+		Tool:     "solution_overview",
+		MCP:      true,
 		Summary:  "report what this solution is and which modules it can reach",
 		Callers:  "This solution's own page, to show that it is installed and reachable as the viewer",
 		Behavior: "Answers the solution's id and the `as` name of every module this backend relays, in the order they are declared. Takes no parameters and reads nothing outside this backend",
@@ -40,6 +42,20 @@ func scaffoldedOperations(solutionID string) []solution.Operation {
 			return overviewResponse{}, nil
 		},
 	}}
+}
+
+// scaffoldedMCPVersion mirrors base/main.go's mcpVersion.
+const scaffoldedMCPVersion = "v0.1.0"
+
+// scaffoldedServer is the server a scaffolded main.go builds, as far as its
+// interface document goes: the operations above and the MCP endpoint that
+// offers the ones marked for it. It mirrors base/main.go's server(), under the
+// same guard as scaffoldedOperations: the MCP route is a row of the document,
+// so a server declared here without it renders bytes base/ does not commit.
+func scaffoldedServer(solutionID string) *solution.Server {
+	return solution.New(solution.Manifest{ID: solutionID, Contract: solutionID}).
+		Operations(scaffoldedOperations(solutionID)...).
+		ServeMCP(solutionID, scaffoldedMCPVersion, solution.Requires(solutionID+".page", "read"), nil)
 }
 
 // overviewResponse mirrors base/operations.go's, and must stay identical: the

@@ -34,6 +34,56 @@
     "version": "0.0.0"
   },
   "paths": {
+    "/v1/subject/mcp": {
+      "post": {
+        "description": "Agent clients, through the authority's edge, as the person whose Work Context the request carries; every call is held to this route's policy.\n\nThe MCP Streamable HTTP transport, stateless: one JSON-RPC message per POST, answered with its result. Each tool runs as the viewer and reaches a module only through a child the authority issues through one of this solution's bindings. Any other method is refused.",
+        "operationId": "Subject_Post_V1_Subject_Mcp",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "type": "object"
+            }
+          },
+          "401": {
+            "description": "The request carried no Work Context the authority checks for this solution.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "502": {
+            "description": "A call this operation makes to a module failed.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          }
+        },
+        "summary": "Call the subject MCP server's tools as the viewer",
+        "tags": [
+          "subject"
+        ],
+        "x-codefly-authority-policy": {
+          "requires": [
+            {
+              "resource_kind": "subject.page",
+              "actions": [
+                "read"
+              ]
+            }
+          ]
+        }
+      }
+    },
     "/v1/subject/overview": {
       "get": {
         "description": "This solution's own page, to show that it is installed and reachable as the viewer\n\nAnswers the solution's id and the `as` name of every module this backend relays, in the order they are declared. Takes no parameters and reads nothing outside this backend",
@@ -93,7 +143,7 @@
           "tool": {
             "description": "report what this solution is and which modules it can reach",
             "effect": "EFFECT_READ_ONLY",
-            "name": "Subject_Get_V1_Subject_Overview"
+            "name": "solution_overview"
           },
           "total_timeout": "90s"
         }
