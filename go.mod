@@ -3,7 +3,7 @@ module github.com/codefly-dev/service-solution-go
 go 1.27.4
 
 require (
-	github.com/codefly-dev/core v0.19.40
+	github.com/codefly-dev/core v0.19.41
 	github.com/codefly-dev/service-go v0.0.77
 	github.com/codefly-dev/solution-runtime-go v0.0.17
 	github.com/stretchr/testify v1.12.1

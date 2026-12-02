@@ -49,8 +49,8 @@ github.com/codefly-dev/authority/libraries/hop/go v0.2.1-0.20261129221927-5b22ba
 github.com/codefly-dev/authority/libraries/hop/go v0.2.1-0.20261129221927-5b22badfc724/go.mod h1:qcRmZ1YILq2BF/CjGL2A1UXZZmRencvg28BvTMBQdVI=
 github.com/codefly-dev/authority/libraries/solutionhost/go v0.0.0-20261129221927-5b22badfc724 h1:1eKE5Y4vsWyFzubbXKtjHMleLLAIVTP+YOirbyJd4Xs=
 github.com/codefly-dev/authority/libraries/solutionhost/go v0.0.0-20261129221927-5b22badfc724/go.mod h1:zptBpPfBEyWk8/6SvSzMAeFJYf3ATA8hwtb4vMdFX6s=
-github.com/codefly-dev/core v0.19.40 h1:+jHG7ppCm1Il9Vi5GxMtcoe2koM7lwwG3FnsY4c6w7Y=
-github.com/codefly-dev/core v0.19.40/go.mod h1:o1QL2R07T7loFtNmf4LgYFVTzR5OPWKwvmTE09iob6k=
+github.com/codefly-dev/core v0.19.41 h1:AVZWLwNHHCL1NsrruZVKD4YarOq2DiK4PIq3lLR6VE8=
+github.com/codefly-dev/core v0.19.41/go.mod h1:o1QL2R07T7loFtNmf4LgYFVTzR5OPWKwvmTE09iob6k=
 github.com/codefly-dev/gortk v0.2.0 h1:7bOlS5valYz2zil+fZctQNcPCYBcPj86abcw9N8h1hQ=
 github.com/codefly-dev/gortk v0.2.0/go.mod h1:dDWUMFgAP063OCGhTEpV7FFUj9+zTcxxO/nV80VKEwg=
 github.com/codefly-dev/sdk-go v0.4.5-0.20261129203255-a159653e8d16 h1:yopl8r7tmEF2imNpbhcCKQCRdY8vMdYybP4CCCrGyuA=
