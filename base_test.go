@@ -261,3 +261,13 @@ func attempt(t *testing.T, goTool, dir string, args ...string) (string, error) {
 	output, err := command.CombinedOutput()
 	return string(output), err
 }
+
+// TestAScaffoldedSolutionIsInstallable: the runtime refuses the install step
+// of a solution that declares none, and a host activates an installation only
+// once the step is acknowledged, so a scaffold without it composes, serves and
+// can never be installed by anybody. Nothing else here notices: the
+// development authority installs from its fixture and runs no step.
+func TestAScaffoldedSolutionIsInstallable(t *testing.T) {
+	require.Contains(t, read(t, filepath.Join(baseDir, "main.go")), "OnInstall(install)",
+		"base/main.go declares no install step, so no host can install a solution scaffolded from it")
+}

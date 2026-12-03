@@ -29,9 +29,15 @@ Scaffolded by `codefly.dev/solution-go`. Two directories were written:
    scaffolded overview, until you change it. To offer a route of your own,
    give it a `Tool` name and set `MCP: true`; only a read can be offered, and
    a call must hold that operation's policy as well as the endpoint's. To
-   offer nothing, remove `ServeMCP` and every `MCP: true`. No client outside
-   the cell can sign in to this endpoint yet (codefly-dev/authority#52).
-6. Read a configuration value with `github.com/codefly-dev/sdk-go`
+   offer nothing, remove `ServeMCP` and every `MCP: true`. On a saas host a
+   client is given `https://<host>/api/solutions/codefly-base/proxy/mcp` and
+   signs the person in from there, once the host sets its public address and
+   admits the client. The development authority has no sign-in for such a
+   client yet (codefly-dev/authority#52).
+6. Set up what an organization needs when it installs this solution, in
+   `install` (`main.go`). It does nothing until you change it, and it must
+   stay declared: a host cannot install a solution without one.
+7. Read a configuration value with `github.com/codefly-dev/sdk-go`
    (`codefly.For(ctx).WorkspaceConfiguration(group, key)`) and add it to
    `go.mod` when you do. Nothing is scaffolded that reads one.
 
