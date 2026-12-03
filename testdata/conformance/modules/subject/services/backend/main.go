@@ -11,6 +11,7 @@
 package main
 
 import (
+	"context"
 	_ "embed"
 	"log"
 
@@ -70,8 +71,21 @@ func server() *solution.Server {
 	return solution.New(manifest).
 		Consumes(consumed()...).
 		Operations(operations()...).
+		OnInstall(install).
 		ServeMCP(solutionID, mcpVersion, solution.Requires(solutionID+".page", "read"), nil)
 }
+
+// install is the step a host runs when an organization installs this solution.
+// The installation becomes active only once it returns nil, and the runtime
+// refuses an installation of a solution that declares no step, so this is here
+// even while there is nothing to set up.
+//
+// Create here what an organization needs before its people arrive. It must
+// converge: the host retries it, and another replica may run it for the same
+// installation. Return solution.RefuseInstall for a reason the administrator
+// should read. It is given no module access: the installation is not active
+// yet.
+func install(context.Context, solution.Installation) error { return nil }
 
 // mcpVersion is what this solution's MCP server tells a client it is. A client
 // caches the tool list against it, so move it when a tool is added, renamed or
