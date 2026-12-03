@@ -10,7 +10,7 @@ import (
 
 // GoVersion is the exact Go patch release a solution backend is built with,
 // in the builder stage and in the scaffolded go.mod alike.
-const GoVersion = "1.27.3"
+const GoVersion = "1.27.4"
 
 // AlpineVersion is the exact runtime Alpine patch release the image is built
 // on.
