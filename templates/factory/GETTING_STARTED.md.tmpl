@@ -32,8 +32,9 @@ Scaffolded by `codefly.dev/solution-go`. Two directories were written:
    offer nothing, remove `ServeMCP` and every `MCP: true`. On a saas host a
    client is given `https://<host>/api/solutions/{{ .Module.Name.LowerCase }}/proxy/mcp` and
    signs the person in from there, once the host sets its public address and
-   admits the client. The development authority has no sign-in for such a
-   client yet (codefly-dev/authority#52).
+   admits the client. For local external-client testing, compose this solution
+   on the saas host. The development authority uses its own edge for access
+   (see [the sign-in decision](https://github.com/codefly-dev/authority/issues/52)).
 6. Set up what an organization needs when it installs this solution, in
    `install` (`main.go`). It does nothing until you change it, and it must
    stay declared: a host cannot install a solution without one.
